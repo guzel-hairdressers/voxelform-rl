@@ -1,5 +1,7 @@
 # VoxelForm-RL · Density, daylight, and the urban block
 
+> **Interactive Browser Demo:** Generate massings locally in WebAssembly on six urban blocks at [**guzel-hairdressers.github.io/voxelform-rl**](https://guzel-hairdressers.github.io/voxelform-rl/).
+
 ![Paris rollout showing changes to the building and cores, direct-sun exposure, and distance to a circulation core](docs/media/episode-rollout.gif)
 
 *Paris, one edit sequence. Left shows the mass and reserved cores. Center shows sampled direct sun. Right shows walking distance to the closest core.*
@@ -10,11 +12,13 @@
 
 The sequence shows three moments in a massing study. An initial extrusion establishes the envelope, a carve opens a court, and successive edits refine the perimeter towards the target floor area ratio (FAR).
 
-## Paris · From voxel massing to maquette
+## Voxel to 3D model
 
-![Paris voxel axonometric, aerial Blender maquette, and view from the street](docs/media/blender-maquette-showcase.png)
+| Tokyo · Shinjuku (`xl_tokyo_0185`, XL) | Hong Kong · Central (`l_hk_0228`, L) |
+| --- | --- |
+| ![Tokyo Shinjuku voxel massing and procedural 3D architectural model](docs/media/tokyo-3d-plate.jpg) | ![Hong Kong Central voxel massing and procedural 3D architectural model](docs/media/hong-kong-3d-plate.jpg) |
 
-The Paris study divides the street frontage into two volumes at **FAR 3.09**. The gap makes the two masses readable from the street. The procedural maquette shows how the model’s core reservations and floor plates carry through to the façade.
+Procedural 3D models assembled directly from VoxelForm-RL occupancy, reserved vertical cores, and surrounding OpenStreetMap context.
 
 ## Generated massing atlas
 
@@ -22,10 +26,16 @@ The Paris study divides the street frontage into two volumes at **FAR 3.09**. Th
 
 *Sixteen parcels across five size tiers in Barcelona, Hong Kong, New York, Paris, Singapore, and Tokyo. Each view cycles through white voxel massing with yellow cores, direct sun with white cores, and geodesic distance to the nearest core.*
 
-## Architectural precedents
+## Architectural precedents & acknowledgements
 
 - **Daylight as Form.** Daniel Koehler’s lab-eds catalogue reads courts, stepped sections, and other light-shaping devices across precedents in the dense city. It provides a typological reference for the Barcelona court and the Singapore terraces. [View the Daylight as Form gallery](https://lab-eds.org/work/daylight-as-form)
 - **Maison Partino.** Rasa Navasaityte used reinforcement learning to assemble prefabricated housing components and evaluate the voids between them. It provides a precedent for treating the space created by sequential operations as part of the design objective. [View the Maison Partino gallery](https://lab-eds.org/work/maison-partino)
+
+| [*Daylight as Form*](https://lab-eds.org/work/daylight-as-form) (2026) · Daniel Koehler / lab-eds, UT Austin | [*Maison Partino*](https://lab-eds.org/work/maison-partino) (2019) · Rasa Navasaityte / lab-eds, Prague Biennale |
+| --- | --- |
+| ![Daylight as Form architectural section study by lab-eds](docs/media/ack-labeds-daylight.webp) | ![Maison Partino reinforcement-learning part assembly study by lab-eds](docs/media/ack-labeds-partino.webp) |
+
+*Images &copy; [lab-eds](https://lab-eds.org/).*
 
 ## From the voxel grid to the architectural model
 

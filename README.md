@@ -7,6 +7,8 @@
 
 **Structured deep reinforcement learning for constrained 3D combinatorial optimization.**
 
+> **Live Demo & Project Page:** Try the browser WebAssembly policy generator at [**guzel-hairdressers.github.io/voxelform-rl**](https://guzel-hairdressers.github.io/voxelform-rl/).
+>
 > **Public Research & Benchmark Showcase:** Full training and environment source code lives in the private repository (available to academic advisors and reviewers on request). For an architectural / non-ML overview, see [**README_ARCHITECTURE.md**](README_ARCHITECTURE.md).
 
 VoxelForm-RL is a PyTorch research codebase studying **correlated, high-dimensional 3D spatial actions under hard geometric, topological, and accessibility constraints**. Starting from an initial discrete voxel lattice $`M_0 \in \{0,1\}^{Z \times Y \times X}`$ clipped to a permitted spatial envelope $`A \in \{0,1\}^{Z \times Y \times X}`$, a tier-adaptive factored 2D+1D actor–critic sequentially carves, grows, and redistributes volumetric elements over a finite edit horizon while targeting a prescribed volumetric density band (`FAR* ± ε`) and optimizing multiple uncalibrated spatial exposure and accessibility proxies.
@@ -23,11 +25,17 @@ Urban building massing provides the concrete constraint structure, proxy physics
 
 *Zero-shot rollout of the **400-episode FAR-gated `tier_meso2` policy** (`runs/control_all_tiers`, `seed=4211`, validation-selected `best.pt`, `compact-core.v5`, target `FAR = 3.00 ± 0.10`, `spatial_aux_weight = 1.2`, cosine LR `1.2e-3 → 2.0e-4`) on untouched blind **Paris (`m_prs_0315`, eval seed `9003`, matched decoding `temp=1.0, noise=1.0`)**: over 19 sculpting edits (`20` states) from `FAR 5.70` down to `FAR 2.92`, objective reaches **`Obj 1.195`** with `71.1%` (`2,890 m²`) usable floor area, `79.3%` `directSunProxy`, `17.2%` `diffuseFacadeProxy`, and `99.7%` core coverage across `4` continuous yellow cores. **Left:** white architectural massing (`1 m × 1 m × 3 m` voxels) with coplanar-free creases, dark outer silhouettes, and yellow vertical core shafts. **Middle:** exposed-face `directSunProxy` solar visibility (core faces excluded from daylight averaging while casting shadows). **Right:** 8-neighbor geodesic floor-plate travel distance to nearest core without corner cutting. Full clip: [docs/media/episode-rollout.mp4](docs/media/episode-rollout.mp4).*
 
-### Procedural Blender Architectural Maquette (`m_prs_0315`, Zero-AI Pipeline)
+### Voxel to 3D Model
 
-![Parallel VoxelForm-RL volumetric lattice and procedural Blender architectural maquette with human-level street views on held-out Paris m_prs_0315](docs/media/blender-maquette-showcase.png)
+| Tokyo &middot; Shinjuku (`xl_tokyo_0185`, XL) | Hong Kong &middot; Central (`l_hk_0228`, L) |
+|---|---|
+| ![Tokyo Shinjuku voxel massing and procedural 3D architectural model](docs/media/tokyo-3d-plate.jpg) | ![Hong Kong Central voxel massing and procedural 3D architectural model](docs/media/hong-kong-3d-plate.jpg) |
 
-*Procedurally created in Blender from VoxelForm-RL lattice output + OpenStreetMap (`m_prs_0315`, `seed=9003`) — no AI used for modeling or visualization.*
+*Procedural 3D models assembled directly from VoxelForm-RL occupancy and OpenStreetMap urban context (zero AI image generation used).*
+
+### Generated Massing Atlas (16 Urban Sites)
+
+![Animated 16-site massing atlas cycling through white voxel massing with cores, direct sun exposure, and geodesic core distance](docs/media/atlas-4x4-visualizations.gif)
 
 ### Cross-Scale Trained Showcase (`XS` → `XL`) & Zero-Shot Unseen City Transfer
 
@@ -317,6 +325,18 @@ VoxelForm-RL/
 - **Uncalibrated Physical Proxies:** `directSunProxy`, `diffuseFacadeProxy`, acoustic `noisePrior`, planar depth, and 8-neighbor geodesic core distance are research surrogate signals — not calibrated daylight simulations, acoustic models, structural analyses, or building-code/egress compliance verifications ([docs/DATA_CARD.md](docs/DATA_CARD.md), [docs/MODEL_CARD.md](docs/MODEL_CARD.md)).
 - **Hand-Designed Structural & Heuristic Priors:** Morphological opening (`k=3`), long-strip filtering (`<6 m`), connectivity/cavity checks, deterministic greedy core placement, and the `compute_spatial_desirability` auxiliary field (`des_c`) inject strong inductive bias. Constant-weight `spatial_aux_mode = "reinforce"` keeps the sign of `des_c` under per-step RMS normalization, so it has no finite equilibrium before `±3 tanh` saturation — causing late drift at episode `400` (`0.762`, `94%` FAR). Running the matched 5-seed `400`-ep `spatial_aux_mode = "regression"` ablation ([results/regression-aux-400ep-mps-2026-11-23.json](results/regression-aux-400ep-mps-2026-11-23.json)) empirically confirms the drift fix (`0.641 → 0.631` Test, **`100%` FAR at ep `400`**), **but** constant-weight `SmoothL1` regression over-constrains the policy to static `2·des_c` (`0.641` stoch / `0.695` MAP Test, paired `p = 0.00030` below `"reinforce"`), leaving `20%`-warmup cosine-annealed `"reinforce"` (`0.790` `best.pt`, `0.767` / `99%` FAR at `ep 400`, `0.883` blind `L/XL`) as the best-performing schedule and annealed `"regression"` as open follow-up work. Opt-in research flags (`spatial_aux_mode`, `retry_logp_norm="mean"`, `potential_shaping_gamma`, `continuous_entropy_coef`) are implemented cleanly in `ExperimentConfig` without altering archived config hashes. Even with `tier_meso2 + dense_potential + learned_cap`, FAR-gated RL beats Fair Greedy on all `4/4` blind `L/XL` parcels (`0.896` stoch / `0.929` MAP vs. `0.832`, `p = 0.0010–0.0065`) while overall 8-site aggregate gains (`0.864` / `0.872` vs. `0.833`) are not statistically significant (`p = 0.198–0.525`) due to tiny-parcel `xs_sgp_0346` variance and dense M-tier canyon `m_nyc_0003` (`0.547`).
 - **Open Multi-Objective & Throughput Work:** Pareto trade-off learning across conflicting proxy objectives (e.g., goal-conditioned weight preferences, multi-head vector critics, or Lagrangian FAR constraints) and batched multi-environment rollout vectorization remain active next experiments rather than settled results.
+
+---
+
+## Acknowledgements
+
+This research is inspired by [**lab-eds**](https://lab-eds.org/) ([Daniel Koehler](https://lab-eds.org/people) and [Rasa Navasaityte](https://lab-eds.org/people)): [*Daylight as Form*](https://lab-eds.org/work/daylight-as-form) shaped our view of courtyards and stepped massing as light-shaping devices, while [*Maison Partino*](https://lab-eds.org/work/maison-partino) pioneered evaluating architectural voids through reinforcement learning. Urban context geometry is derived from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+| [*Daylight as Form*](https://lab-eds.org/work/daylight-as-form) (2026) · Daniel Koehler / lab-eds, UT Austin | [*Maison Partino*](https://lab-eds.org/work/maison-partino) (2019) · Rasa Navasaityte / lab-eds, Prague Biennale |
+|---|---|
+| ![Daylight as Form architectural section study by lab-eds](docs/media/ack-labeds-daylight.webp) | ![Maison Partino reinforcement-learning part assembly study by lab-eds](docs/media/ack-labeds-partino.webp) |
+
+*Precedent images &copy; lab-eds, reproduced with attribution.*
 
 ---
 
