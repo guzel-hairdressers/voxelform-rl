@@ -2,7 +2,7 @@
 
 ## Research scope
 
-VoxelForm-RL studies **structured reinforcement learning in a constrained 3D
+VoxelForm studies **structured reinforcement learning in a constrained 3D
 binary editing environment**. Domain geometry and exposure proxies provide a
 controlled test bed. The contributions to test are representation, correlated
 latent actions, constraint decoding, credit assignment and compute efficiency.

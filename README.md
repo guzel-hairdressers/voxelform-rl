@@ -1,4 +1,4 @@
-# VoxelForm-RL
+# VoxelForm
 
 ![Python 3.11–3.13](https://img.shields.io/badge/python-3.11%E2%80%933.13-2563eb.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-%E2%89%A52.4-ee4c2c.svg)
@@ -7,11 +7,11 @@
 
 **Structured deep reinforcement learning for constrained 3D combinatorial optimization.**
 
-> **Live Demo & Project Page:** Try the browser WebAssembly policy generator at [**guzel-hairdressers.github.io/voxelform-rl**](https://guzel-hairdressers.github.io/voxelform-rl/).
+> **Live Demo & Project Page:** Try the browser WebAssembly policy generator at [**guzel-hairdressers.github.io/voxelform**](https://guzel-hairdressers.github.io/voxelform/).
 >
 > **Public Research & Benchmark Showcase:** Full training and environment source code lives in the private repository (available to academic advisors and reviewers on request). For an architectural / non-ML overview, see [**README_ARCHITECTURE.md**](README_ARCHITECTURE.md).
 
-VoxelForm-RL is a PyTorch research codebase studying **correlated, high-dimensional 3D spatial actions under hard geometric, topological, and accessibility constraints**. Starting from an initial discrete voxel lattice $`M_0 \in \{0,1\}^{Z \times Y \times X}`$ clipped to a permitted spatial envelope $`A \in \{0,1\}^{Z \times Y \times X}`$, a tier-adaptive factored 2D+1D actor–critic sequentially carves, grows, and redistributes volumetric elements over a finite edit horizon while targeting a prescribed volumetric density band (`FAR* ± ε`) and optimizing multiple uncalibrated spatial exposure and accessibility proxies.
+VoxelForm is a PyTorch research codebase studying **correlated, high-dimensional 3D spatial actions under hard geometric, topological, and accessibility constraints**. Starting from an initial discrete voxel lattice $`M_0 \in \{0,1\}^{Z \times Y \times X}`$ clipped to a permitted spatial envelope $`A \in \{0,1\}^{Z \times Y \times X}`$, a tier-adaptive factored 2D+1D actor–critic sequentially carves, grows, and redistributes volumetric elements over a finite edit horizon while targeting a prescribed volumetric density band (`FAR* ± ε`) and optimizing multiple uncalibrated spatial exposure and accessibility proxies.
 
 Urban building massing provides the concrete constraint structure, proxy physics, and 3D inspection UI; **multi-scale hierarchical representation, correlated Gaussian latent action spaces, feasibility projection, path-normalized credit assignment, and vertical compute scaling** are the primary Machine Learning objects of study.
 
@@ -31,7 +31,7 @@ Urban building massing provides the concrete constraint structure, proxy physics
 |---|---|
 | ![Tokyo Shinjuku voxel massing and procedural 3D architectural model](docs/media/tokyo-3d-plate.jpg) | ![Hong Kong Central voxel massing and procedural 3D architectural model](docs/media/hong-kong-3d-plate.jpg) |
 
-*Procedural 3D models assembled directly from VoxelForm-RL occupancy and OpenStreetMap urban context (zero AI image generation used).*
+*Procedural 3D models assembled directly from VoxelForm occupancy and OpenStreetMap urban context (zero AI image generation used).*
 
 ### Generated Massing Atlas (16 Urban Sites)
 
@@ -52,7 +52,7 @@ Urban building massing provides the concrete constraint structure, proxy physics
 
 | 3D Volumetric State Inspector (local `main.py`) | Live Training Dashboard (local `main.py`) |
 |---|---|
-| ![VoxelForm-RL live workspace on the Paris demonstration site](docs/media/voxel-workspace.jpg) | ![Training dashboard plotting direct-sun proxy, FAR convergence, and episode timing](docs/media/training-diagnostics.jpg) |
+| ![VoxelForm live workspace on the Paris demonstration site](docs/media/voxel-workspace.jpg) | ![Training dashboard plotting direct-sun proxy, FAR convergence, and episode timing](docs/media/training-diagnostics.jpg) |
 
 *Static captures of the optional local interactive workspace started via `uv run --frozen python main.py`. Left: `m_prs_0315` inspection with surrounding context geometry derived from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Right: live episode monitoring keeping `directSunProxy` and `diffuseFacadeProxy` distinct.*
 
@@ -291,7 +291,7 @@ uv run --frozen --extra dev mypy
 ## Repository Structure
 
 ```text
-VoxelForm-RL/
+voxelform-rl/
 ├── voxelform/
 │   ├── environment.py       # 3D voxel lattice, FAR band, step dynamics & metrics
 │   ├── unified.py           # Organic3DNetwork (48,125 params), GAE learner & projection Pi_valid
@@ -349,8 +349,8 @@ This research is inspired by [**lab-eds**](https://lab-eds.org/) ([Daniel Koehle
 Original project code is available under the MIT License. Three.js and OpenStreetMap data retain their respective terms. [Code license](LICENSE) · `Three.js license` · [Data provenance](docs/DATA_CARD.md)
 
 ```bibtex
-@software{voxelform_rl_2026,
-  title   = {VoxelForm-RL: Structured Reinforcement Learning
+@software{voxelform_2026,
+  title   = {VoxelForm: Structured Reinforcement Learning
              for Constrained 3D Voxel Editing},
   author  = {Fazulzianov, Ruslan},
   year    = {2026},

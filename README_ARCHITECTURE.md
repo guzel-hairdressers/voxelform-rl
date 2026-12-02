@@ -1,6 +1,6 @@
-# VoxelForm-RL · Density, daylight, and the urban block
+# VoxelForm · Density, daylight, and the urban block
 
-> **Interactive Browser Demo:** Generate massings locally in WebAssembly on six urban blocks at [**guzel-hairdressers.github.io/voxelform-rl**](https://guzel-hairdressers.github.io/voxelform-rl/).
+> **Interactive Browser Demo:** Generate massings locally in WebAssembly on six urban blocks at [**guzel-hairdressers.github.io/voxelform**](https://guzel-hairdressers.github.io/voxelform/).
 
 ![Paris rollout showing changes to the building and cores, direct-sun exposure, and distance to a circulation core](docs/media/episode-rollout.gif)
 
@@ -18,7 +18,7 @@ The sequence shows three moments in a massing study. An initial extrusion establ
 | --- | --- |
 | ![Tokyo Shinjuku voxel massing and procedural 3D architectural model](docs/media/tokyo-3d-plate.jpg) | ![Hong Kong Central voxel massing and procedural 3D architectural model](docs/media/hong-kong-3d-plate.jpg) |
 
-Procedural 3D models assembled directly from VoxelForm-RL occupancy, reserved vertical cores, and surrounding OpenStreetMap context.
+Procedural 3D models assembled directly from VoxelForm occupancy, reserved vertical cores, and surrounding OpenStreetMap context.
 
 ## Generated massing atlas
 
@@ -39,7 +39,7 @@ Procedural 3D models assembled directly from VoxelForm-RL occupancy, reserved ve
 
 ## From the voxel grid to the architectural model
 
-A floor area target leaves the shape of a building open. VoxelForm-RL uses reinforcement learning to test how courts, stepped wings, and breaks in street frontage emerge from successive edits that account for density, daylight, and circulation.
+A floor area target leaves the shape of a building open. VoxelForm uses reinforcement learning to test how courts, stepped wings, and breaks in street frontage emerge from successive edits that account for density, daylight, and circulation.
 
 Each voxel is **1 × 1 × 3 m** and contributes **1 m²** of gross floor area. FAR divides the total by the original parcel area. The policy proposes where to remove, add, or exchange groups of voxels. A geometric decoder checks those patches, and larger parcels pass through a coarse stage before finer edits. Each committed edit updates the occupancy used in the next evaluation. [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md)
 
